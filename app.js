@@ -25,7 +25,7 @@ function setStep(step) {
   $("#progressLabel").textContent = `0${step} / 03`;
   $("#backBtn").disabled = step === 1;
   $("#nextBtn").innerHTML = step === 2
-    ? '生成我的需求初稿 <span aria-hidden="true">↗</span>'
+    ? '生成需求清单 <span aria-hidden="true">↗</span>'
     : '继续填写 <span aria-hidden="true">→</span>';
   $$("#stepList li").forEach(item => {
     const number = Number(item.dataset.step);
@@ -75,15 +75,6 @@ function fillResult() {
   $("#resultSpaces").textContent = [...model.spaces].join("、");
   $("#resultStyle").textContent = $("#style").value;
   $("#resultBudget").textContent = budgetText();
-  const spaces = [...model.spaces];
-  const meaningfulBudget = Number($("#budget").value) > 0;
-  const priorities = spaces.length > 1
-    ? `你勾选了 ${spaces.join("、")}。建议先逐个确认每个空间的量尺范围，再把柜体、柜门、五金、安装等项目拆开写。`
-    : `你目前先考虑 ${spaces[0]}。下次沟通可以补上内部尺寸、日常怎么使用，以及需要哪些柜体和五金。`;
-  const budget = meaningfulBudget
-    ? `全屋定制的预算预期是${budgetText()}，先确认这笔预算是仅算柜体，还是也包含五金、设计、运输和安装。`
-    : "还没确定预算也可以。先让量尺与空间配置落下来，再看每个选项对应的范围和费用。";
-  $("#resultNext").textContent = `${priorities} ${budget}`;
 }
 
 function summaryText() {
@@ -414,6 +405,13 @@ $("#copyBrief").addEventListener("click", async () => {
   const copied = await copyText(summaryText());
   toast(copied ? "需求摘要已复制。你可以自己保存或发给设计师。" : "这台设备暂时不能自动复制，请稍后再试。");
 });
+$("#wechatCta").addEventListener("click", async () => {
+  const copied = await copyText(summaryText());
+  toast(copied
+    ? "摘要已复制。请打开微信添加千禾，再粘贴发送，领取专属方案和详细报价清单。"
+    : "请打开微信添加千禾，并把页面上的需求摘要发给我们。"
+  );
+});
 $("#reviewButton").addEventListener("click", inspectQuote);
 $("#uploadButton").addEventListener("click", () => $("#quoteFile").click());
 $("#fileDrop").addEventListener("click", event => { if (event.target !== $("#quoteFile") && !event.target.closest("#uploadButton")) $("#quoteFile").click(); });
@@ -464,4 +462,6 @@ menu.addEventListener("click", () => {
 $$("#mobileNav a").forEach(link => link.addEventListener("click", closeMenu));
 document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
 window.matchMedia("(min-width: 741px)").addEventListener("change", event => { if (event.matches) closeMenu(); });
+
+
 
