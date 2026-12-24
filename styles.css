@@ -28,6 +28,43 @@
 @media(max-width:370px){.nav{padding-inline:13px}.hero{padding-inline:14px}.hero h1{font-size:39px}.hero-link{font-size:8px}.trust-lines{gap:6px;font-size:7px}.floating-card{width:146px;min-height:146px;padding:9px}.floating-title{font-size:12px}.floating-info span{font-size:7px}.photo-note{font-size:6px}.tool-section,.inspector,.good-to-know{padding-inline:14px}.builder-panel{padding-inline:10px}.step-list{gap:3px}.step-list small{font-size:5px}.choice{padding-inline:4px}.choice>span:last-child{font-size:7px}.space-choice>span:nth-child(2){font-size:7px}.preset-budgets button{font-size:6px;padding-inline:5px}.footer{padding-inline:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+/* Concise first-visit layout and the lead-generation handoff. */
+.insight-band,.showcase,.good-to-know{display:none}
+.hero-scroll,.photo-note,.photo-index,.floating-card{display:none}
+.hero{min-height:500px;padding-bottom:50px}
+.hero-art{padding-bottom:0}
+.hero-art>img{height:360px}
+.tool-section{padding-top:62px;padding-bottom:68px}
+.section-head h2{font-size:34px}
+.section-head>p{max-width:270px}
+.builder{grid-template-columns:1fr;min-height:0}
+.builder-aside{display:none}
+.builder-panel{padding-top:28px}
+.result-hook{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:16px;padding:17px 18px;background:#e9eee5;border-left:3px solid var(--forest)}
+.hook-copy{min-width:0}
+.hook-label{display:block;color:#6f8168;font-size:8px;letter-spacing:1.5px}
+.hook-copy strong{display:block;margin-top:5px;color:#304332;font-family:var(--serif);font-size:18px;font-weight:500}
+.hook-copy p{max-width:510px;margin:6px 0 0;color:#667064;font-size:9px;line-height:1.75}
+.button-hook{flex:0 0 auto;min-height:40px;background:var(--forest);color:#fffef9;font-size:10px;white-space:nowrap}
+.button-hook:hover{background:#475b49}
+.result-actions{margin-top:10px}
+#formControls[hidden]{display:none}
+
+@media(max-width:740px){
+  .hero{min-height:0;padding-bottom:34px}
+  .hero-art{padding:0 13px 0 18px}
+  .hero-art>img{height:clamp(190px,52vw,280px)}
+  .tool-section{padding-top:38px;padding-bottom:45px}
+  .section-head h2{font-size:29px}
+  .builder-panel{padding-top:15px}
+  .result-hook{display:block;margin-top:12px;padding:13px 12px}
+  .hook-copy strong{font-size:16px}
+  .hook-copy p{font-size:8px;line-height:1.7}
+  .button-hook{width:100%;margin-top:11px;justify-content:space-between}
+  .result-actions{flex-wrap:wrap}
+  .result-actions .button{flex:1 1 auto}
+}
+
 /* Reference the original supplied brand artwork. */
 .wordmark>img{width:66px;height:46px;object-fit:contain;flex:0 0 auto}
 .wordmark{gap:9px}
